@@ -3,7 +3,7 @@
 HASZNÁLATI ÚTMUTATÓ:
 A fejezet lezárásakor (Memory Flush) az ágens ebből a sablonból készíti el vagy frissíti
 a regény munkakönyvtárában a `docs/START_NEXT_CHAT.md` fájlt.
-Új cset indításakor a szerzőnek csupán az alábbi blokk tartalmát kell kimásolnia és 
+Új cset indításakor a szerzőnek csupán az alábbi blokk tartalmát kell kimásolnia és
 beküldenie 1. turnként a friss kontextusablakba.
 -->
 

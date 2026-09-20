@@ -99,3 +99,26 @@ Modern fiction requires integrating screen text without breaking literary rhythm
 - **Pronounced Consonant Endings (Kiejtett mássalhangzók):** Direct attachment with assimilation:
   - `Bell` -> `Bell-lel`
   - `Anor` -> `Anorral`
+
+---
+
+## 5. Automated Mechanical Linter & Word Count Definition
+## Gépi ellenőrzés és magyar szószámlálás
+
+To eliminate platform differences and formatting regressions, automated linting must follow these specifications:
+
+### 1. Accurate Hungarian Word Counting (Szószámlálási algoritmus):
+Standard whitespace split (`text.split()`) is inaccurate because it counts standalone em-dashes (`–`) as words, inflating word counts by 5–10%.
+- **Correct Spoken Word Extraction Regex:**
+  ```python
+  import re
+  # Strip headers (#...) and scene dividers (* * *) before counting:
+  spoken_text = '\\n'.join(line for line in text.splitlines() if not line.startswith('#') and line.strip() != '* * *')
+  words = len(re.findall(r'\\b\\w+(?:[’–-]\\w+)*\\b', spoken_text))
+  ```
+  This correctly counts hyphenated and apostrophe-suffixed Hungarian compounds while excluding dialogue punctuation.
+
+### 2. File-Ending & Whitespace Hygiene:
+- Every markdown file must terminate with exactly **one** newline character (`\\n`).
+- Trailing whitespace on individual lines must be stripped to satisfy strict repository hooks (`git diff --check`).
+- On Windows systems, console encoding must be configured (`sys.stdout.reconfigure(encoding="utf-8")`) to prevent `UnicodeEncodeError` when reporting Hungarian accented characters.

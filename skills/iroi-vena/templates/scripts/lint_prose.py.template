@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Portable Hungarian Prose Linter & Formatter for iroi-vena projects.
+Normalizes dialogue dashes (en-dash '– '), cleans trailing whitespace,
+enforces single EOF newline, checks for leftover markers, and counts spoken words.
+"""
+from pathlib import Path
+import argparse
+import json
+import re
+import sys
+
+# Reconfigure Windows console to UTF-8 to prevent charmap/UnicodeEncodeError
+if sys.platform == "win32":
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+        sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+
+
+def count_spoken_words(text: str) -> int:
+    """Extract and count spoken words accurately without standalone punctuation."""
+    spoken = "\n".join(
+        line for line in text.splitlines()
+        if not line.startswith("#") and line.strip() != "* * *"
+    )
+    return len(re.findall(r"\b\w+(?:[’–-]\w+)*\b", spoken))
+
+
+def normalize_prose(text: str) -> str:
+    """Format dialogue opening dashes and scene breaks according to Hungarian conventions."""
+    lines = text.lstrip("\ufeff").replace("\r\n", "\n").replace("\r", "\n").splitlines()
+    output = []
+    for line in lines:
+        line = line.rstrip()
+        if re.fullmatch(r"\s*(?:\*\s*){3}|\s*-{3,}\s*", line):
+            line = "* * *"
+        if re.match(r"^[-—–]\s+", line):
+            line = "– " + re.sub(r"^[-—–]\s+", "", line)
+        if line and output and output[-1]:
+            if line.startswith("– ") or output[-1].startswith("– ") or line == "* * *" or output[-1] == "* * *":
+                output.append("")
+        output.append(line)
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(output)).strip() + "\n"
+
+
+def normalize_doc(text: str) -> str:
+    """Strip trailing whitespace and ensure clean single EOF newline for general markdown."""
+    lines = text.lstrip("\ufeff").replace("\r\n", "\n").replace("\r", "\n").splitlines()
+    cleaned = [line.rstrip() for line in lines]
+    return "\n".join(cleaned).strip() + "\n"
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="Only verify without writing changes")
+    parser.add_argument("--count", type=str, help="Count spoken words in a specific file and exit")
+    parser.add_argument("--root", type=str, default=".", help="Root directory of the project")
+    args = parser.parse_args()
+
+    root = Path(args.root).resolve()
+
+    if args.count:
+        target = Path(args.count)
+        if not target.is_absolute():
+            target = root / target
+        if not target.exists():
+            sys.exit(f"File not found: {target}")
+        text = target.read_text(encoding="utf-8")
+        words = count_spoken_words(text)
+        report = {
+            "file": target.name,
+            "spoken_words": words,
+            "estimated_minutes": [round(words / 135 + 1, 1), round(words / 125 + 1, 1)],
+        }
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+        return
+
+    changed = []
+    markers_found = []
+
+    # Find all markdown files in root
+    for path in sorted(root.glob("**/*.md")):
+        # Skip node_modules, git, and hidden directories
+        if any(part.startswith(".") or part == "node_modules" for part in path.parts):
+            continue
+
+        original = path.read_text(encoding="utf-8")
+        is_chapter = "manuscript" in path.parts or "chapters" in path.parts
+
+        formatted = normalize_prose(original) if is_chapter else normalize_doc(original)
+
+        if formatted != original:
+            changed.append(str(path.relative_to(root)))
+            if not args.check:
+                path.write_text(formatted, encoding="utf-8")
+
+        # Check for unfinished drafting markers in manuscript/chapter files
+        if is_chapter and re.search(r"|\b(?:TODO|TBD)\b|\[\.\.\.\]", original):
+            markers_found.append(str(path.relative_to(root)))
+
+    if args.check and changed:
+        print(f"Formatting required on {len(changed)} file(s):")
+        for f in changed:
+            print(f"  - {f}")
+        sys.exit(1)
+
+    if markers_found:
+        print(f"Unfinished editorial markers found in {len(markers_found)} file(s):")
+        for f in markers_found:
+            print(f"  - {f}")
+        sys.exit(1)
+
+    print(f"OK: All markdown files clean ({len(changed)} updated)." if not args.check else "OK: All markdown files clean.")
+
+
+if __name__ == "__main__":
+    main()

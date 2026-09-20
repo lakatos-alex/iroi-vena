@@ -28,6 +28,7 @@
   "templates": [
     "skills/iroi-vena/templates/HANDOFF.template.md",
     "skills/iroi-vena/templates/STORY_BIBLE.template.md",
-    "skills/iroi-vena/templates/START_NEXT_CHAT.template.md"
+    "skills/iroi-vena/templates/START_NEXT_CHAT.template.md",
+    "skills/iroi-vena/templates/scripts/lint_prose.py.template"
   ]
 }

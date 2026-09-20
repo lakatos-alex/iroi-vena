@@ -34,7 +34,7 @@ Két független bíró (Frontier és Flash bírók) értékelte a szövegeket va
 | **Nyers baseline (DELTA)** | **Flash (Mid/Cheap)** | 28.0 | 34.5 | **31.25 / 50 (62.5%)** | 🥉 **3. Helyezett** |
 | **Nyers baseline (BETA)** | **Pro (Frontier)** | 24.0 | 27.5 | **25.75 / 50 (51.5%)** | **4. Helyezett** |
 
-**Konzisztencia:** 100%-os egyetértés mindkét bírónál az összes páros mérkőzésen (**ALPHA > GAMMA > DELTA > BETA**).  
+**Konzisztencia:** 100%-os egyetértés mindkét bírónál az összes páros mérkőzésen (**ALPHA > GAMMA > DELTA > BETA**).
 **Nettó minőségi ugrás (Skill Lift):** **+51.2%** (a skillel készült szövegek átlaga 43.1 pont szemben a natív modellek 28.5 pontjával).
 
 ---
@@ -44,7 +44,7 @@ Két független bíró (Frontier és Flash bírók) értékelte a szövegeket va
 ### A) Nyers Baseline változat (DELTA — 31.25 pont, Elvérzés a didaktikus narráción)
 A natív modell bár felvonultat jó szerelési részleteket, a feszültséget nem meri a mozdulatokra bízni, ezért a narrátor didaktikusan a szánkba rágja a tanulságot:
 
-> *„A mulasztás ott feküdt kettejük között a rongyon, a levont pénz ott feszült a zsebükben, de a gépelem nem tűrte a bizonytalanságot.”*  
+> *„A mulasztás ott feküdt kettejük között a rongyon, a levont pénz ott feszült a zsebükben, de a gépelem nem tűrte a bizonytalanságot.”*
 > *„Kint a váltókörzet felől felharsant az ötórai vonat kürtjele. A két férfi némán állt a remegő gép mellett, elválasztva a zajtól és a hidegtől, de a műszak véget ért, és az elszámolás – ha csak néhány órára is – lezárult.”*
 
 **Bírói diagnózis:** Didaktikus giccs. A szerző elmagyarázza, mit kellene éreznünk, ahelyett hogy a fizikai valóság hordozná a súlyt. A lezárás feloldó kompromisszuma elsimítja a konfliktust.
@@ -52,15 +52,15 @@ A natív modell bár felvonultat jó szerelési részleteket, a feszültséget n
 ### B) `iroi-vena` változattal (ALPHA — 45.75 pont, 🥇 Aranyérmes prózatechnika)
 A skill fegyelme alatt a modell szikár, tömör párbeszédeket és fojtott, fizikai cselekvést hoz létre. A konfliktus a munka akadályaiból robban ki:
 
-> *„– Levonták a prémiumomat – mondta Balla. Nem nézett a másikra; a géprongy sarkával a gázolajcsövet törölte szárazra a hengerfej tövében. – Azt írtad a kísérőre, hogy elhanyagolt karbantartás.*  
-> *– Az volt.*  
-> *– Tíz műszakom bánta.*  
-> *– Ott állt az ülepítőben a víz. Ha belefagy az adagolóelembe, az egész sort szétnyomja a vezérlés.*  
-> *– Két hete nem fagyott.*  
+> *„– Levonták a prémiumomat – mondta Balla. Nem nézett a másikra; a géprongy sarkával a gázolajcsövet törölte szárazra a hengerfej tövében. – Azt írtad a kísérőre, hogy elhanyagolt karbantartás.*
+> *– Az volt.*
+> *– Tíz műszakom bánta.*
+> *– Ott állt az ülepítőben a víz. Ha belefagy az adagolóelembe, az egész sort szétnyomja a vezérlés.*
+> *– Két hete nem fagyott.*
 > *– Ma éjszaka fagy.”*
 
 A zárlat a mesteri Action Halt Rule alkalmazása: a motor nem indul el, Balla keze megáll a pulton, megtagadja a parancsot:
-> *„Balla nem nyomta le a gombot. A bal kezét a szekrény tetején pihentette, az ujjai végigsimítottak a lemezajtó peremén. Odakint a rendező felől tompa puffanással kapcsoltak össze két teherkocsit; az ütközők csattanása kongott az esőben. Aztán a vágányok felől felbőgött a tartalék mozdony kürtje: egyetlen hosszú, mély hang, jelezve, hogy a tolatószerelvény a kijárati jelző elé állt.*  
+> *„Balla nem nyomta le a gombot. A bal kezét a szekrény tetején pihentette, az ujjai végigsimítottak a lemezajtó peremén. Odakint a rendező felől tompa puffanással kapcsoltak össze két teherkocsit; az ütközők csattanása kongott az esőben. Aztán a vágányok felől felbőgött a tartalék mozdony kürtje: egyetlen hosszú, mély hang, jelezve, hogy a tolatószerelvény a kijárati jelző elé állt.*
 > *Balla megfogta az indítókart, de nem mozdította meg. A sárga lámpa fénye alatt a gázolaj lassú, egyenletes cseppekben hullott a bádogtálcára.”*
 
 ---
@@ -70,8 +70,8 @@ A zárlat a mesteri Action Halt Rule alkalmazása: a motor nem indul el, Balla k
 ### A) Nyers Baseline változat (BETA — 25.75 pont, Kudarc a pszichologizáló expozíción)
 A legerősebb modell szabadon hagyva a tipikus „telling instead of showing” csapdájába esik: elcsépelt metaforákkal túlírt, és bekezdéseken át a múltat meséli:
 
-> *„A 342-es dízelaggregátor úgy terpeszkedett a szerelőakna fölött, mint egy kimúlt, vasbordájú őslény.”*  
-> *„Egy apró, szándékos kényelmetlenség. Pontosan olyan, mint a múlt havi túlórapénz elszámolása, ami azóta is ott rohadt kettejük között. A pénz, amit Molnár vett fel, és aminek egy része sosem jutott el Ballához. Molnár szerint tévedés volt az irodán, Balla szerint átverés. Sosem ordítottak róla. Csak a szerszámok lettek nehezebbek.”*  
+> *„A 342-es dízelaggregátor úgy terpeszkedett a szerelőakna fölött, mint egy kimúlt, vasbordájú őslény.”*
+> *„Egy apró, szándékos kényelmetlenség. Pontosan olyan, mint a múlt havi túlórapénz elszámolása, ami azóta is ott rohadt kettejük között. A pénz, amit Molnár vett fel, és aminek egy része sosem jutott el Ballához. Molnár szerint tévedés volt az irodán, Balla szerint átverés. Sosem ordítottak róla. Csak a szerszámok lettek nehezebbek.”*
 > *„– Csinálok kávét a bódéban – mondta az ajtó felé fordulva. / Balla a kezében tartott racsnis karra nézett, majd Molnár hátára. / – Két cukorral – vetette utána.”*
 
 **Bírói diagnózis:** A narrátor folyamatos kibeszélése megöli a szubtextust. A „két cukorral” zárlat banális amerikai hollywoodi klisé, amely teljesen hitelteleníti a vasúti közeget.
@@ -79,7 +79,7 @@ A legerősebb modell szabadon hagyva a tipikus „telling instead of showing” 
 ### B) `iroi-vena` változattal (GAMMA — 40.50 pont, 🥈 10/10-es Szenzoros és Tárgyi Realizmus)
 A skill szabályai (a Ganz-Jendrassik motor bontása, a hideg vizes betonon fekve krovázás, a rézdróttal kapart szitaszövet) megszüntetik az elvont narrációt, és a legmagasabb pontszámot hozzák ki a modellből:
 
-> *„Molnár a hátára feküdt, becsúszott a blokk alá. A lapockájánál érezte a betont, a ruha pamutja azonnal felszívta a vizet. A tizenhármas krova ütemesen kattogott, ahogy hajtotta a csavart a kartergázelvezető deklijén. A szűk helyen könyöke újra és újra beleütközött a motor acélvázába. A fém hidege átsugárzott a bőrén.”*  
+> *„Molnár a hátára feküdt, becsúszott a blokk alá. A lapockájánál érezte a betont, a ruha pamutja azonnal felszívta a vizet. A tizenhármas krova ütemesen kattogott, ahogy hajtotta a csavart a kartergázelvezető deklijén. A szűk helyen könyöke újra és újra beleütközött a motor acélvázába. A fém hidege átsugárzott a bőrén.”*
 > *„Molnár egyedül maradt. A szélzúgás kintről felerősödött. A motorblokk felett ritmusosan csepegett a víz a beázott tetőről, egyenest a forró lámpabúra mellé. A zsebéből elővett egy darab vékony rézdrótot. Leült a felfordított műanyag vödörre a gép elé. A drót hegyével elkezdte kipiszkálni a beszorult fémforgácsokat a szitaszövetből. A fém apró karcoló hangot adott az acélrácson. A gázolaj továbbra is csepegett a kannába, pontos, egyenletes ritmusban.”*
 
 ---

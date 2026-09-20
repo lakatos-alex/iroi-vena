@@ -59,6 +59,8 @@ These procedural constraints override default LLM generation tendencies:
    Never conclude a drafting session without updating persistent memory records (`docs/HANDOFF.md`, and `docs/STORY_BIBLE.md` when canon facts change). A chapter is not complete until state is recorded.
 9. **The Tangible Title Rule (Kézzelfogható címadás szabálya):**
    Never generate abstract, didactic, or relative-clause titles (*„Aki…”*, *„Ami…”*, *„A ház, amely…”*). Derive titles strictly from a tangible object, a concrete location, or an observable physical condition (e.g. *„A kék mappa”*, *„A hibás relé”*, *„A zátony felőli szél”*, *„Két vödör forró víz”*).
+10. **Workspace Tooling Protocol (Eszközhasználati protokoll):**
+    When creating or editing story files (such as manuscript chapters, `docs/HANDOFF.md`, `docs/STORY_BIBLE.md`, or repository config files), always invoke file-writing tools targeting ordinary workspace files. NEVER attach agent-internal artifact metadata (such as `ArtifactMetadata` or brain-internal properties) to workspace target files. Artifact metadata is strictly reserved for internal agent scratchpads in brain storage.
 
 ---
 
@@ -86,7 +88,7 @@ These procedural constraints override default LLM generation tendencies:
 1. **Pass 1 — Causality & Continuity:** Did choices cause the outcome? Are active injuries and items preserved? Verify anti-belief inertia (`[SUPERSEDED]` tags).
 2. **Pass 2 — Syntax & Restraint:** Read dialogue aloud. Check lowercase speech tags, stripped periods before tags, pronoun economy, and absence of binary cliches.
 3. **Pass 3 — Typography & Morphology:** En-dashes (`–`), Hungarian quotation marks (`„…”`), correct suffixation on names.
-4. **Pass 4 — Mechanical Linter:** Scan for residual drafting markers (`TODO`, `TBD`, placeholders `[...]`). Ensure dialogue punctuation conforms strictly to AkH. 260.
+4. **Pass 4 — Mechanical Linter:** Scan for residual drafting markers (`TODO`, `TBD`, placeholders `[...]`, ``). Enforce AkH. 260 dialogue punctuation and clean EOF formatting (no trailing whitespace, single newline at EOF). Count spoken words using standard regex `\b\w+(?:[’–-]\w+)*\b` without counting standalone em-dashes.
 
 ### Phase 4: State Flush & Handoff
 1. **Memory Flush Hook:** Surgical writeback to `docs/HANDOFF.md` updating YAML frontmatter (`current_chapter`, `canonical_date`, `canonical_time`, `referenced_prior_chapters`, `held_items`, `next_3_actions`).
