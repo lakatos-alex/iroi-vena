@@ -101,3 +101,43 @@ Derive chapter and scene titles strictly from a tangible object, an exact physic
   - *„Hajnali őrségváltás”* (a scheduled physical transition in a garrison)
   - *„A zátony felőli szél”* (an environmental condition confining characters to harbor)
   - *„Két vödör forró víz”* (the physical labor of morning maintenance in winter)
+
+---
+
+## 9. The Anti-Feeder Dialogue & Lecture Prohibition
+## Kérdezőgép- és kiselőadás-tilalom
+
+Never reduce a dialogue to a disguised technical, historical, or philosophical presentation.
+
+- **The Feeder Anti-Pattern:** One character is artificially degraded into asking prompting questions (*„És hogyan működik ez a szerkezet?”, „És mi lesz, ha vihar jön?”*) merely to hand the protagonist a microphone for a lengthy monologue.
+- **The Two-Question Ceiling:** In any conversation, a character may not ask more than two consecutive clarifying questions without intervening with their own distinct interpretation, skepticism, irritation, boredom, or topic diversion.
+- **Lore Follows Crisis:** Technical, procedural, or architectural exposition is permitted ONLY when the machinery fails, when material runs out, or when characters clash over resources. Otherwise, compress into summary or omit.
+
+---
+
+## 10. The Living Ecosystem & Off-Stage Gravitation
+## Az élő ökoszisztéma és a közvetett jelenlét (Anti-Tunnel-Vision)
+
+Never allow the narrative space to shrink into an empty laboratory where only the characters named in the immediate user prompt exist.
+
+- **The Peripheral Pressure:** Every household, ship, base, town, or institution has ongoing routines, staff, rivals, and observers who do not vanish when two leads converse.
+- **Evidence of Life:** Show the off-stage cast through physical residues:
+  - Cold mugs, muddy boots, displaced keys, half-peeled vegetables, forgotten ledgers.
+  - Distant acoustic bleed: a slammed cellar door, someone coughing in the hallway, an argument in the yard.
+  - Third-party friction: a messenger arrives with inconvenient demands, an elder questions the expenditure, a servant avoids eye contact.
+- **No Faceless Swarms:** Never describe working groups or crowds as a uniform, cheerful army of automatons. Mention individual friction: a worker leaning on his spade, a muttered complaint about cold rations, a dropped hammer.
+
+---
+
+## 11. Drama Over Inventory: The Friction-First Rule
+## Drámai szűkkeresztmetszet elve
+
+A story is not an architectural plan, a military supply manifest, or an engineering brochure.
+
+- **Flawless Equipment is Dramatic Deadweight:** If a mechanism, tool, building, or vehicle operates perfectly according to specification, its technical details must be limited to a single concise clause.
+- **Focus on the Bottleneck:** Narrative attention belongs strictly where the material reality resists human will:
+  - Where the seam leaks or the rivet shears.
+  - Where the money runs out or the supplier defaults.
+  - Where local tradition resents the intrusion of the new.
+  - Where someone's hands are too blistered or frozen to turn the bolt.
+

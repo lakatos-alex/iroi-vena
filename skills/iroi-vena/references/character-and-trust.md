@@ -60,3 +60,35 @@ Character growth is proven through changed choices under comparable pressure, no
 - **An apology does not compel forgiveness:** The injured party is entitled to maintain distance, caution, or grief.
 - **The Cost of Repair:** Genuine amends cost something: comfort, status, time, pride, or resources.
 - A later revelation about a character's good intentions does not retroactively erase the pain they inflicted. Keep ethical consequences realistic.
+
+---
+
+## 5. The Anti-Sycophancy Invariant & Conflict Inertia
+## A konszenzus-kényszer és az azonnali meggyőzhetőség tilalma
+
+Large Language Models suffer from an innate sycophantic bias: they make characters excessively agreeable, eager to please, and theatrical in their submission to authority or genius.
+
+- **Conflict Inertia:** Characters must resist new paradigms, orders, or revelations. Their baseline reaction to a superior solution is not awe, but suspicion, defensive pride, or conservative skepticism.
+- **The Ban on Theatrical Deference:** FORBIDDEN are theatrical bows, spontaneous applause, or tearful admissions of inferiority (*„Meghajlok a nagysága előtt”*, *„Önnek mindenben igaza van”*).
+- **Reluctant Concession:** When a character is objectively proven wrong, concession must be clipped, grudging, and pragmatic: handing over a tool, looking away, muttering an acknowledgment, or shifting the conversation to an immediate physical problem. Class and status boundaries are never dissolved by an intellectual argument.
+
+---
+
+## 6. Latent Agendas & The Resistance to Shared Joy
+## Rejtett magáncélok és a felhőtlen öröm tilalma
+
+In realistic human interaction, no ensemble ever experiences pure, unanimous, unclouded celebration or alignment.
+
+- **The Latent Burden:** Even in triumphant moments (a completed build, a victory, an official decree), every autonomous character carries an unshared private worry: financial insecurity, envy, fatigue, physical discomfort, or the fear of being left behind.
+- **Interpersonal Backlash (Visszaesési reflex):** Intimate confessions or breakthroughs do not lead to uninterrupted harmony. They are naturally followed by morning-after embarrassment, renewed formality, defensive stiffness, or territorial pushback. Preserve the friction between public duty and private vulnerability.
+
+---
+
+## 7. Rejection of the Noble Folk Caricature
+## A „bölcs népi szent” klisé felszámolása
+
+Working-class, rural, or manual-labor characters must never be reduced to idealized folk sages or didactic mouthpieces.
+
+- **No Folk Metaphor Speeches:** Manual laborers and traditional craftspeople do not deliver poetic speeches about „the soil”, „the roots”, or „ancestral blood”. Their speech is practical, immediate, often suspicious, and strictly bound to material reality.
+- **Material Logic Over Ideological Nobility:** A craftsperson judges work by weight, wear, price, physical strain, weather risk, and time wasted. They are protective of their trade secrets, wary of outside meddling, and rarely impressed by abstract theories or noble patrons.
+

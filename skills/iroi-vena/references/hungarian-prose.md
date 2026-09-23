@@ -121,3 +121,18 @@ Subtext is modulated through Hungarian particles:
    STRICTLY BANNED: Reflexive patterns such as *„nem azért…, hanem…”*, *„nem X volt, csak Y”*, or listing rejected interpretations. State the concrete observed fact or immediate thought.
 3. **No Thesis Endings:**
    Do not close scenes with didactics, relationship summaries, moral verdicts, or speeches about hope and equality. A closing door, a cold teacup, or fading footsteps carry far greater literary weight.
+
+---
+
+## 8. Sociolect Integrity & Register Contamination
+## Szociolektus-védelem és a nyelvi regiszterek fertőzésének tilalma
+
+Every social class, trade, and regional background possesses a bounded vocabulary and conceptual framework. Models tend to homogenize all characters into the author's or protagonist's analytical register.
+
+- **Epistemic Vocabulary Boundaries:**
+  - A carpenter, mason, sailor, or farmer must NEVER use academic, architectural, or scientific jargon (e.g. *dilatáció, tehetetlenségi nyomaték, pneumatika, szendvicspanel*), unless they are mocking the term or repeating it phonetically without understanding.
+  - An academic, aristocrat, or administrator must not casually use authentic working-class slang or dialectal morphology without appearing affected or ridiculous.
+- **The Ban on Sentimental Folk Aphorisms:**
+  - BANNED: The theatrical „peasant-philosopher” who utters folk wisdom about the soil, vines, ancestry, and destiny (*„Aki a szőlőt metszi, tudja...”, „A föld lehelete van benne...”*).
+  - Authentic manual labor is unromantic, terse, and protective: it deals in direct material quantities—weight, weather, price, loss, back pain, and tool wear—not poetic parables.
+

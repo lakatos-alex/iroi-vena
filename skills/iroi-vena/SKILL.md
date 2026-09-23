@@ -4,7 +4,7 @@ description: Hungarian prose craft, syntax, dialogue dynamics, genre adaptation,
 license: MIT
 metadata:
   author: Alex Lakatos
-  version: "1.2.0"
+  version: "1.3.0"
 tags:
   - writing
   - creative-writing
@@ -61,6 +61,18 @@ These procedural constraints override default LLM generation tendencies:
    Never generate abstract, didactic, or relative-clause titles (*„Aki…”*, *„Ami…”*, *„A ház, amely…”*). Derive titles strictly from a tangible object, a concrete location, or an observable physical condition (e.g. *„A kék mappa”*, *„A hibás relé”*, *„A zátony felőli szél”*, *„Két vödör forró víz”*).
 10. **Workspace Tooling Protocol (Eszközhasználati protokoll):**
     When creating or editing story files (such as manuscript chapters, `docs/HANDOFF.md`, `docs/STORY_BIBLE.md`, or repository config files), always invoke file-writing tools targeting ordinary workspace files. NEVER attach agent-internal artifact metadata (such as `ArtifactMetadata` or brain-internal properties) to workspace target files. Artifact metadata is strictly reserved for internal agent scratchpads in brain storage.
+11. **The Minimum Interpersonal Friction Rule (Interperszonális tehetetlenség / Anti-Sycophancy):**
+    FORBIDDEN: Instant, frictionless consensus, rapid conversions, or theatrical deference (*„Meghajlok a tudása előtt”*). Every novel idea, technical innovation, or command must encounter natural social and emotional friction (habit, conservatism, professional vanity, skepticism, or class distance). Concession, if reached, must be grudging, terse, and practical.
+12. **The Living Ecosystem Rule (Élő társadalmi ökoszisztéma / Anti-Tunnel-Vision):**
+    FORBIDDEN: Reducing a setting to an isolated soundstage where only prompt-mentioned actors exist. Manifest the indirect gravity of off-prompt cast members: physical residue (tools left out, half-finished tasks, cooling tea), overheard murmurs, third-party messages. Never depict working groups, crowds, or servants as a faceless, obedient collective; show micro-anomalies (a slacking worker, a misunderstood order, a sideways glare).
+13. **The Anti-Feeder & Anti-Didactic Dialogue Rule (Kérdezőgép- és kiselőadás-tilalom):**
+    FORBIDDEN: Structuring dialogue into Socratic Q&A where one character feeds prompt-cue questions (*„És mi lesz a...?”*) while the other delivers informational lectures. Maximum 2 clarifying questions before the listener must push back, show boredom, interrupt, or raise a selfish counter-concern. Technical lore without immediate physical danger, failure, or trade-offs must be compressed into summary or cut.
+14. **The Epistemic & Sociolect Boundary Invariant (Szociolektus-védelem és episztemikus határzár):**
+    FORBIDDEN: Merging character vocabularies or conceptual frameworks. A practical laborer never uses academic or engineering theory; an intellectual never uses authentic rustic cant. FORBIDDEN: The "Noble Folk Cliché" / sentimental folk philosopher. Manual expertise is terse, cold, and material (weight, wear, cost, fatigue), never poetic aphorisms about "roots and the earth".
+15. **Drama Over Inventory: The Friction-First Principle (Drámai szűkkeresztmetszet elve):**
+    FORBIDDEN: Catalog-style description of machinery, materials, or infrastructure without an active breakdown, shortage, or human cost. If an object works smoothly, its detailed description is dramatic deadweight: restrict to a factual clause.
+16. **Character Sovereignty & Latent Friction (Rejtett napirend és sérelmi memória):**
+    Every autonomous character must maintain a private priority, dread, or grudge they do not share with the partner, preventing seamless shared joy. Intimacy or solidarity must alternate with defensive relapses, awkwardness, or instinctive shame.
 
 ---
 
@@ -71,12 +83,14 @@ These procedural constraints override default LLM generation tendencies:
 2. **The 3-Chapter Lookback Hook:** Before drafting, identify and cite:
    - The immediate preceding chapter.
    - **2–3 relevant earlier chapters** where active items, injuries, promises, or address agreements originated.
-3. **The 5 Scene Anchors Contract:** Before writing, lock in:
+3. **The 7 Scene Anchors Contract:** Before writing, lock in:
    - *Anchor 1 (Chronology & Climate):* Exact date, time, and weather/temperature resistance.
    - *Anchor 2 (Physical Labor / Work):* The concrete manual task occupying characters' hands.
    - *Anchor 3 (Address Register):* Active `tegezés` or `magázás`, accounting for any third party present.
    - *Anchor 4 (Independent Boundaries):* The focal character's non-negotiable limit where someone pushes back or says no.
    - *Anchor 5 (Custody of Tangibles):* Exact physical location of key items (pocket, bag, drawer).
+   - *Anchor 6 (Ecosystem & Absent Gravity):* What physical traces or overheard sounds prove the off-stage cast exists in this environment?
+   - *Anchor 7 (Interpersonal Friction & Latent Agenda):* On what specific point do the characters disagree or withhold complete approval? What private agenda distracts the partner?
 
 ### Phase 2: Drafting in Hungarian Thought Units
 1. Draft directly into native Hungarian syntax without translating an English outline.
@@ -89,6 +103,12 @@ These procedural constraints override default LLM generation tendencies:
 2. **Pass 2 — Syntax & Restraint:** Read dialogue aloud. Check lowercase speech tags, stripped periods before tags, pronoun economy, and absence of binary cliches.
 3. **Pass 3 — Typography & Morphology:** En-dashes (`–`), Hungarian quotation marks (`„…”`), correct suffixation on names.
 4. **Pass 4 — Mechanical Linter:** Scan for residual drafting markers (`TODO`, `TBD`, placeholders `[...]`, ``). Enforce AkH. 260 dialogue punctuation and clean EOF formatting (no trailing whitespace, single newline at EOF). Count spoken words using standard regex `\b\w+(?:[’–-]\w+)*\b` without counting standalone em-dashes.
+5. **Pass 5 — Anti-Sycophancy & Didacticism Linter:**
+   - Did any character act as a Q&A feeder or prompt cue-giver?
+   - Did any character deliver a lecture or show theatrical, unearned deference?
+   - Did any working-class character spout sentimental folk aphorisms or inappropriate academic terminology?
+   - Did any technical feature function without friction or human cost?
+   If yes to any: reject and rewrite.
 
 ### Phase 4: State Flush & Handoff
 1. **Memory Flush Hook:** Surgical writeback to `docs/HANDOFF.md` updating YAML frontmatter (`current_chapter`, `canonical_date`, `canonical_time`, `referenced_prior_chapters`, `held_items`, `next_3_actions`).
