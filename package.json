@@ -1,6 +1,6 @@
 {
   "name": "iroi-vena",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Magyar prózatechnikai útmutató és fájlalapú történetmemória regényíróknak. Hungarian fiction writing guidelines and file-based story continuity for agents.",
   "main": "skills/iroi-vena/SKILL.md",
   "keywords": [

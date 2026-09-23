@@ -4,7 +4,7 @@ description: Hungarian prose craft, syntax, dialogue dynamics, genre adaptation,
 license: MIT
 metadata:
   author: Alex Lakatos
-  version: "1.3.0"
+  version: "1.4.0"
 tags:
   - writing
   - creative-writing
@@ -55,8 +55,20 @@ These procedural constraints override default LLM generation tendencies:
    Respect pre-verbal focus position. Invert verbal prefixes behind the verb under negation or focus. Strip redundant pronouns (`ő`, `ők`); identify subjects via concrete action rather than stock labels (*„a férfi”, „a lány”*).
 7. **Workspace Isolation & Memory Immunity:**
    ALWAYS resolve and write memory records (`docs/HANDOFF.md`, `docs/STORY_BIBLE.md`) relative to `${workspaceRoot}`, NEVER inside `${skillRoot}`. State written to `${skillRoot}` is wiped on skill updates (`npx skills update`).
-8. **Mandatory Memory Flush:**
-   Never conclude a drafting session without updating persistent memory records (`docs/HANDOFF.md`, and `docs/STORY_BIBLE.md` when canon facts change). A chapter is not complete until state is recorded.
+8. **The Two-Way Memory Lock: Pre-Flight Ingestion & Post-Flight Flush (Kétoldalú kötelező memóriazár):**
+   - **PRE-FLIGHT INGESTION GATE (Kötelező beolvasási kapu):** Drafting or planning a chapter from pure context memory, conversation summaries, or assumptions is STRICTLY FORBIDDEN. The agent MUST explicitly inspect via file-reading tool calls (`view_file` or `read_file`):
+     a) `docs/HANDOFF.md` (active plot friction, exact timestamp, physical item custody, and next 3 actions).
+     b) `docs/STORY_BIBLE.md` (canonical constraints, character trust matrix, and epistemic ledger).
+     c) The immediate preceding chapter (to verify exact closing lines, physical setting, sensory atmosphere, and unresolved emotional residue).
+     d) 2–3 relevant earlier chapters where active items, injuries, debts, or address agreements originated.
+     e) The specific craft reference module required for the current scene (e.g. `hungarian-prose.md`, `scene-craft.md`).
+     *Verification:* Before drafting any prose, the agent MUST explicitly cite in its thought or planning steps what concrete facts and constraints were retrieved from these tool calls.
+   - **POST-FLIGHT FLUSH & BUILD GATE (Kötelező lezárási és szinkronizálási kapu):** Writing the chapter prose is only the FIRST HALF of the task. A drafting turn or session is INCOMPLETE and non-compliant until all post-flight operations are executed:
+     a) `docs/HANDOFF.md`: Advance chapter counter, set new canonical date/time, record held item custody changes, and set next 3 actions.
+     b) `docs/STORY_BIBLE.md`: Record new permanent world facts, character relationship shifts, and `[SUPERSEDED]` invalidations.
+     c) Workspace Build & Verification: Run any repository verification or build scripts (manuscript assemblers, word count linters, formatting checks).
+     d) `docs/START_NEXT_CHAT.md`: Regenerate the fast-start baton for the next session.
+   Never conclude a session with uncommitted, unsynchronized memory state or unrun verification scripts.
 9. **The Tangible Title Rule (Kézzelfogható címadás szabálya):**
    Never generate abstract, didactic, or relative-clause titles (*„Aki…”*, *„Ami…”*, *„A ház, amely…”*). Derive titles strictly from a tangible object, a concrete location, or an observable physical condition (e.g. *„A kék mappa”*, *„A hibás relé”*, *„A zátony felőli szél”*, *„Két vödör forró víz”*).
 10. **Workspace Tooling Protocol (Eszközhasználati protokoll):**
@@ -78,11 +90,16 @@ These procedural constraints override default LLM generation tendencies:
 
 ## Procedural 4-Phase Workflow
 
-### Phase 1: Memory Recovery & Context Setup
-1. **Bootstrap Hook:** Locate `docs/HANDOFF.md`, `docs/STORY_BIBLE.md`, and `docs/START_NEXT_CHAT.md` in `${workspaceRoot}` (or external vault via `IROIVENA_MEMORY_DIR` / `.iroi-vena.json`). If missing, initialize from `${skillRoot}/templates/`.
-2. **The 3-Chapter Lookback Hook:** Before drafting, identify and cite:
-   - The immediate preceding chapter.
-   - **2–3 relevant earlier chapters** where active items, injuries, promises, or address agreements originated.
+### Phase 1: Pre-Flight Ingestion & Context Setup (Kötelező beolvasási protokoll)
+1. **Tool-Enforced Memory Ingestion (Beolvasási kapu):**
+   Execute file-reading tool calls (`view_file` or `read_file`) to inspect:
+   - `docs/HANDOFF.md` (active plot friction, canonical timestamp, held item custody, and next 3 actions).
+   - `docs/STORY_BIBLE.md` (canonical ground truth, character psychology, trust matrix, and epistemic ledger).
+   - The immediate preceding chapter (to verify closing scene, exact physical setting, active sensory states, and unresolved emotional residue).
+   - 2–3 relevant earlier chapters where active items, injuries, debts, or address agreements originated.
+   - The applicable craft reference module(s) from [Modular Reference Router](#modular-reference-router-on-demand-loading) (e.g. `hungarian-prose.md`, `scene-craft.md`).
+   *Guard:* Do NOT proceed to Phase 2 until these files are verified via explicit tool output. Summaries in conversation history do NOT substitute for source file reading.
+2. **The 3-Chapter Lookback Verification:** Explicitly cite the specific chapter numbers, the retrieved facts, and their active narrative consequences in the planning thoughts.
 3. **The 7 Scene Anchors Contract:** Before writing, lock in:
    - *Anchor 1 (Chronology & Climate):* Exact date, time, and weather/temperature resistance.
    - *Anchor 2 (Physical Labor / Work):* The concrete manual task occupying characters' hands.
@@ -110,7 +127,9 @@ These procedural constraints override default LLM generation tendencies:
    - Did any technical feature function without friction or human cost?
    If yes to any: reject and rewrite.
 
-### Phase 4: State Flush & Handoff
-1. **Memory Flush Hook:** Surgical writeback to `docs/HANDOFF.md` updating YAML frontmatter (`current_chapter`, `canonical_date`, `canonical_time`, `referenced_prior_chapters`, `held_items`, `next_3_actions`).
-2. **Update Story Bible:** Record new permanent world facts, changed relationships, or `[SUPERSEDED]` tags in `docs/STORY_BIBLE.md`.
-3. **Regenerate Fast-Start Baton:** Refresh `docs/START_NEXT_CHAT.md` using [templates/START_NEXT_CHAT.template.md](templates/START_NEXT_CHAT.template.md), providing a ready-to-paste ~150-word prompt for turn 1 of the next session.
+### Phase 4: Post-Flight Synchronization & Build Gate (Kötelező lezárási és szinkronizálási protokoll)
+Drafting prose is only the first step. The turn MUST NOT conclude until all four post-flight operations are executed:
+1. **Mandatory Memory Flush (`docs/HANDOFF.md`):** Surgical writeback updating YAML frontmatter (`current_chapter`, `canonical_date`, `canonical_time`, `referenced_prior_chapters`, `held_items`, `next_3_actions`) and markdown body (active friction, custody, immediate stakes).
+2. **Story Bible Canonization (`docs/STORY_BIBLE.md`):** Add newly established permanent world facts, character psychological updates, and `[SUPERSEDED]` invalidation tags for resolved conditions.
+3. **Mechanical Verification & Project Build:** Run any repository-level build or verification tools (manuscript assemblers, formatting checkers, word count scripts, linters). Ensure 0 errors, 0 unformatted files, and full synchronization between sources and outputs.
+4. **Fast-Start Baton Regeneration (`docs/START_NEXT_CHAT.md`):** Refresh the fast-start baton using [templates/START_NEXT_CHAT.template.md](templates/START_NEXT_CHAT.template.md) (~150 words) so the next session or collaborator can pick up immediately without state loss.

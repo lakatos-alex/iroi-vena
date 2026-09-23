@@ -99,29 +99,38 @@ Reasoning models register `[SUPERSEDED]` tags as hard negative suppression token
 
 ---
 
-## 5. Operational Lifecycle Hooks & Contracts
+## 5. Operational Lifecycle Hooks & Contracts (The Two-Way Memory Lock)
 
-### Phase 1: Bootstrap Hook (Pre-Execution Ingestion)
-1. **Locate Memory Root:** Check `IROIVENA_MEMORY_DIR` or `.iroi-vena.json` in `${workspaceRoot}`. Otherwise use `${workspaceRoot}/docs/`.
-   - *Guard:* NEVER write memory files inside `${skillRoot}`.
-2. **Template Bootstrap:** If missing, initialize from templates:
-   - `${skillRoot}/templates/HANDOFF.template.md` -> `${workspaceRoot}/docs/HANDOFF.md`
-   - `${skillRoot}/templates/STORY_BIBLE.template.md` -> `${workspaceRoot}/docs/STORY_BIBLE.md`
-   - `${skillRoot}/templates/START_NEXT_CHAT.template.md` -> `${workspaceRoot}/docs/START_NEXT_CHAT.md`
-3. **Parse State:** Extract date/time, active characters, physical custody, and constraints from `HANDOFF.md`.
-4. **Verify Context:** Check active vs `[SUPERSEDED]` injuries, item custody, and referenced prior chapters.
+Story memory failures occur when models either draft without fresh source inspection (hallucinating preceding scene details) or complete prose generation without persisting state deltas. To prevent this, two non-negotiable gates bracket every drafting action:
 
-### Phase 2: Execution & Constraint Gate
+### 5.1 Pre-Flight Ingestion Protocol (Kötelező beolvasási kapu)
+
+Before planning a scene or drafting prose, the agent MUST execute explicit file-reading tool calls (`view_file` or `read_file`):
+
+| Ingestion Target | What to Retrieve | Enforced Constraint |
+| :--- | :--- | :--- |
+| `docs/HANDOFF.md` | Active plot friction, exact canonical timestamp, held item custody, next 3 actions. | Cannot advance time or move props without checking custody. |
+| `docs/STORY_BIBLE.md` | Invariant world rules, character trust matrix, epistemic ledger, `[SUPERSEDED]` tags. | Prevents belief inertia and character boundary violations. |
+| **Immediate Preceding Chapter** | Closing lines, physical setting, sensory conditions, unfinished gestures. | Ensures seamless narrative handoff with zero scene gap. |
+| **2–3 Relevant Past Chapters** | Historical scene where active items, agreements, or injuries originated. | Grounded continuity: references past dialogue/promises accurately. |
+| **Applicable Reference Module** | Stylistic and syntactical rules for current scene (e.g. `hungarian-prose.md`). | Native sentence rhythm, topic-focus, and restraint. |
+
+*Guard Rule:* Summaries in conversation history or system prompts DO NOT replace tool inspection. An agent must never output an outline or prose without first citing the specific facts retrieved from these files in its planning thoughts.
+
+### 5.2 Execution & Negative Constraint Gate
+
 - Generate prose or plan chapters strictly within active constraints.
-- **Negative Constraint Guard:** If user prompts contradict canon (e.g. using a sold item), politely refuse and preserve canonical integrity.
+- **Negative Constraint Guard:** If user prompts contradict established canon (e.g. attempting to use a sold or lost item, or putting an unearned modern academic term in a rustic character's mouth), politely decline the contradiction and preserve canonical consistency.
 
-### Phase 3: Memory Flush Hook (Mandatory Post-Execution Writeback)
-Before concluding any session that advances the story:
-1. **Calculate State Delta:** Identify new facts, transferred items, and healed or sustained conditions.
-2. **Surgical Writeback:** Update `HANDOFF.md` via minimal-change edits. Advance chapter number and canonical timestamp.
-3. **Update Next 3 Actions:** Record 3 concrete steps for the next session.
-4. **Update Story Bible:** Add new immutable facts or apply `[SUPERSEDED]` tags in `STORY_BIBLE.md`.
-5. **Regenerate Fast-Start Baton:** Refresh `docs/START_NEXT_CHAT.md` using [../templates/START_NEXT_CHAT.template.md](../templates/START_NEXT_CHAT.template.md).
+### 5.3 Post-Flight Synchronization & Build Gate (Kötelező lezárási és szinkronizálási kapu)
+
+Drafting prose is only the first half of the task. A turn or session is non-compliant and incomplete until all four post-flight operations are performed:
+
+1. **Calculate State Delta:** Identify new established facts, transferred custody, spent supplies, and sustained/healed conditions.
+2. **Surgical Writeback to `docs/HANDOFF.md`:** Advance `current_chapter`, update `canonical_date` and `canonical_time`, record new item locations, update open plot threads, and define exactly 3 concrete next actions.
+3. **Story Bible Canonization (`docs/STORY_BIBLE.md`):** Add permanent world facts, character relationship shifts, or `[SUPERSEDED]` invalidation tags for resolved conditions.
+4. **Mechanical Verification & Workspace Build:** Run any repository build or verification scripts (manuscript aggregators, word count linters, formatting tools). Fix any formatting glitches or character count deviations immediately.
+5. **Regenerate Fast-Start Baton (`docs/START_NEXT_CHAT.md`):** Refresh the ~150-word fast-start baton using [../templates/START_NEXT_CHAT.template.md](../templates/START_NEXT_CHAT.template.md) to ensure instant pickup in the following session.
 
 ---
 
